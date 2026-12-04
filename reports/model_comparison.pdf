@@ -1,0 +1,91 @@
+%PDF-1.4
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Length 576 >>
+stream
+BT
+/F1 10 Tf
+50 750 Td
+13 TL
+(Financial News Sentiment Model Comparison) Tj T*
+(Official validation results) Tj T*
+() Tj T*
+(Model                 Accuracy    Macro F1) Tj T*
+(--------------------------------------------) Tj T*
+(LSTM                 0.7781      0.6985) Tj T*
+(GRU                  0.7881      0.7067) Tj T*
+(RNN                  0.7240      0.6228) Tj T*
+() Tj T*
+(BERT comparison pending Colab training and artifact transfer.) Tj T*
+() Tj T*
+(Macro F1 weights each sentiment class equally.) Tj T*
+(All values are stored official validation metrics.) Tj T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 1070 >>
+stream
+BT
+/F1 10 Tf
+50 750 Td
+13 TL
+(Class-wise validation results) Tj T*
+(True rows; predicted columns in confusion matrices.) Tj T*
+() Tj T*
+(LSTM) Tj T*
+(Class       Precision   Recall   F1) Tj T*
+(Bearish     0.523       0.617    0.566) Tj T*
+(Bullish     0.670       0.659    0.665) Tj T*
+(Neutral     0.880       0.850    0.865) Tj T*
+(Confusion: [[214, 51, 82], [63, 313, 99], [132, 103, 1331]]) Tj T*
+() Tj T*
+(GRU) Tj T*
+(Class       Precision   Recall   F1) Tj T*
+(Bearish     0.584       0.562    0.573) Tj T*
+(Bullish     0.646       0.709    0.676) Tj T*
+(Neutral     0.881       0.862    0.872) Tj T*
+(Confusion: [[195, 70, 82], [38, 337, 100], [101, 115, 1350]]) Tj T*
+() Tj T*
+(RNN) Tj T*
+(Class       Precision   Recall   F1) Tj T*
+(Bearish     0.456       0.458    0.457) Tj T*
+(Bullish     0.522       0.636    0.574) Tj T*
+(Neutral     0.868       0.810    0.838) Tj T*
+(Confusion: [[159, 104, 84], [64, 302, 109], [126, 172, 1268]]) Tj T*
+() Tj T*
+(No BERT scores or timings are fabricated; run the Colab workflow and local evaluator to add them.) Tj T*
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 6 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000018 00000 n 
+0000000067 00000 n 
+0000000130 00000 n 
+0000000200 00000 n 
+0000000827 00000 n 
+0000000953 00000 n 
+0000002075 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+2201
+%%EOF

@@ -9,8 +9,9 @@ import torch
 SEED = 42
 ID2LABEL = {0: "Bearish", 1: "Bullish", 2: "Neutral"}
 LABEL2ID = {"Bearish": 0, "Bullish": 1, "Neutral": 2}
-MODELS_DIR = Path("models/rnn")
-REPORTS_DIR = Path("reports")
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+MODELS_DIR = PROJECT_ROOT / "models" / "rnn"
+REPORTS_DIR = PROJECT_ROOT / "reports"
 MAX_LEN = 50
 
 

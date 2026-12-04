@@ -46,6 +46,8 @@ class Vocabulary:
 
     def encode(self, text: str, max_len: int) -> torch.Tensor:
         """Encode, truncate, and pad a text to a fixed length."""
+        if not text or not text.strip():
+            raise ValueError("Input text must not be empty.")
         tokens = clean_text(text).split()[:max_len]
         ids = [self.token2idx.get(token, 1) for token in tokens]
         ids = ids + [0] * (max_len - len(ids))
@@ -54,7 +56,8 @@ class Vocabulary:
     def save(self, path) -> None:
         """Save vocabulary mappings and minimum frequency as JSON."""
         path = str(path)
-        MODELS_DIR.mkdir(parents=True, exist_ok=True)
+        from pathlib import Path
+        Path(path).parent.mkdir(parents=True, exist_ok=True)
         data = {
             "token2idx": self.token2idx,
             "idx2token": {str(index): token for index, token in self.idx2token.items()},
