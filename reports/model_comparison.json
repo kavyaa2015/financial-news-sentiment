@@ -1,5 +1,5 @@
 {
-  "status": "pending_bert_colab_execution",
+  "status": "complete",
   "models": {
     "lstm": {
       "accuracy": 0.7780569514237856,
@@ -114,6 +114,79 @@
           1268
         ]
       ]
+    },
+    "bert": {
+      "accuracy": 0.8852596314907872,
+      "macro_f1": 0.8506933210469471,
+      "per_class": {
+        "Bearish": {
+          "precision": 0.7877094972067039,
+          "recall": 0.8126801152737753,
+          "f1": 0.8
+        },
+        "Bullish": {
+          "precision": 0.8423326133909287,
+          "recall": 0.8210526315789474,
+          "f1": 0.8315565031982942
+        },
+        "Neutral": {
+          "precision": 0.9202297383535418,
+          "recall": 0.9208173690932312,
+          "f1": 0.920523459942547
+        }
+      },
+      "confusion_matrix": [
+        [
+          282,
+          11,
+          54
+        ],
+        [
+          14,
+          390,
+          71
+        ],
+        [
+          62,
+          62,
+          1442
+        ]
+      ],
+      "inference_seconds_total": 529.4449254999972,
+      "inference_seconds_mean": 0.2217106053182568
     }
-  }
+  },
+  "bert_macro_f1_improvement_percentage_points": 14.394487828371517,
+  "bert_representative_misclassifications": [
+    {
+      "text": "Barclays assigns only a 20% chance that studies on a Gilead antiviral drug being done in China will succeed against\u2026 https://t.co/lIgDhy1Gli",
+      "true_label": 0,
+      "predicted_label": 2,
+      "prediction": "Neutral"
+    },
+    {
+      "text": "BTIG points to breakfast pressure for Dunkin' Brands",
+      "true_label": 0,
+      "predicted_label": 2,
+      "prediction": "Neutral"
+    },
+    {
+      "text": "$SMPQY $HSIC $XRAY - Goldman ups view on Henry Schein in premarket analyst action https://t.co/ZjKejttior",
+      "true_label": 1,
+      "predicted_label": 2,
+      "prediction": "Neutral"
+    },
+    {
+      "text": "AM Best Revises Outlooks to Positive for Pac\u00edfico Compa\u00f1\u00eda de Seguros y Reaseguros S.A. https://t.co/BGvmfeHKod https://t.co/gvtIQzMVbf",
+      "true_label": 1,
+      "predicted_label": 2,
+      "prediction": "Neutral"
+    },
+    {
+      "text": "Highlight: Edward Jones Sr. Equity Analyst Jennifer Roland on ExxonMobil reducing 2020 Capex by 30%: \u201cDefinitely a\u2026 https://t.co/dH0xlJujc1",
+      "true_label": 1,
+      "predicted_label": 0,
+      "prediction": "Bearish"
+    }
+  ]
 }

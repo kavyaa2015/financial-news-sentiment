@@ -1,91 +1,112 @@
 %PDF-1.4
-%PDF-1.4
+%“Œ‹ž ReportLab Generated PDF document (opensource)
 1 0 obj
-<< /Type /Catalog /Pages 2 0 R >>
+<<
+/F1 2 0 R /F2 3 0 R
+>>
 endobj
 2 0 obj
-<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
 endobj
 3 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
 endobj
 4 0 obj
-<< /Length 576 >>
-stream
-BT
-/F1 10 Tf
-50 750 Td
-13 TL
-(Financial News Sentiment Model Comparison) Tj T*
-(Official validation results) Tj T*
-() Tj T*
-(Model                 Accuracy    Macro F1) Tj T*
-(--------------------------------------------) Tj T*
-(LSTM                 0.7781      0.6985) Tj T*
-(GRU                  0.7881      0.7067) Tj T*
-(RNN                  0.7240      0.6228) Tj T*
-() Tj T*
-(BERT comparison pending Colab training and artifact transfer.) Tj T*
-() Tj T*
-(Macro F1 weights each sentiment class equally.) Tj T*
-(All values are stored official validation metrics.) Tj T*
-ET
-endstream
+<<
+/Contents 10 0 R /MediaBox [ 0 0 612 792 ] /Parent 9 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
 endobj
 5 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+<<
+/Contents 11 0 R /MediaBox [ 0 0 612 792 ] /Parent 9 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
 endobj
 6 0 obj
-<< /Length 1070 >>
-stream
-BT
-/F1 10 Tf
-50 750 Td
-13 TL
-(Class-wise validation results) Tj T*
-(True rows; predicted columns in confusion matrices.) Tj T*
-() Tj T*
-(LSTM) Tj T*
-(Class       Precision   Recall   F1) Tj T*
-(Bearish     0.523       0.617    0.566) Tj T*
-(Bullish     0.670       0.659    0.665) Tj T*
-(Neutral     0.880       0.850    0.865) Tj T*
-(Confusion: [[214, 51, 82], [63, 313, 99], [132, 103, 1331]]) Tj T*
-() Tj T*
-(GRU) Tj T*
-(Class       Precision   Recall   F1) Tj T*
-(Bearish     0.584       0.562    0.573) Tj T*
-(Bullish     0.646       0.709    0.676) Tj T*
-(Neutral     0.881       0.862    0.872) Tj T*
-(Confusion: [[195, 70, 82], [38, 337, 100], [101, 115, 1350]]) Tj T*
-() Tj T*
-(RNN) Tj T*
-(Class       Precision   Recall   F1) Tj T*
-(Bearish     0.456       0.458    0.457) Tj T*
-(Bullish     0.522       0.636    0.574) Tj T*
-(Neutral     0.868       0.810    0.838) Tj T*
-(Confusion: [[159, 104, 84], [64, 302, 109], [126, 172, 1268]]) Tj T*
-() Tj T*
-(No BERT scores or timings are fabricated; run the Colab workflow and local evaluator to add them.) Tj T*
-ET
-endstream
+<<
+/Contents 12 0 R /MediaBox [ 0 0 612 792 ] /Parent 9 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
 endobj
 7 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 6 0 R >>
+<<
+/PageMode /UseNone /Pages 9 0 R /Type /Catalog
+>>
+endobj
+8 0 obj
+<<
+/Author (\(anonymous\)) /CreationDate (D:20261204222253+05'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261204222253+05'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (\(unspecified\)) /Title (Model comparison) /Trapped /False
+>>
+endobj
+9 0 obj
+<<
+/Count 3 /Kids [ 4 0 R 5 0 R 6 0 R ] /Type /Pages
+>>
+endobj
+10 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 841
+>>
+stream
+Gat%!?#uJh&:F5U\48KA&0rME*pZL_BdZJ"%XmcD=H8[*_i^U`r;3'>&E5[V)9-W%X`fbX3s^LaOS51Z!/hQ:Y6Y[Hko'g8(o0*0REhC:UgqCW6pd#p=P.*VEJE5hTS.Y!<1uRQ=/",Z6rCb0^t!N1o.*b>1,CD842#_)TZc%'G_4[bV/s/FMQO2(<TP#fT--:JZgi34k8o\n.>e'uM7#8hI7j)Qla:H5pnMl9;RNJrE800t@'se@g@b/0*?"I/A!BG>L^A%Gp:1<Z6o!d76m7n[66KDNo#,0Bie@U10G/71B:+e2YWeHYM$RV5i:,H;M<XmhppBPS#\a0>bt.b"'@DjIr<j:IFf!p[1+L"g3;1mp\'K4sd1M0(J4;]jCR-hYAM;*'M$tRl8?0m7E(*7GA'\K^(>\S#*n&fB$p%Q/`3CRdrW?"COrl%Y@&,)S07Q`BFtE9Me"3b]:rFH$U7`kcn*[&83u1Fc(/B,b6p[gMaHO*'`T8kGXDOj\-''BGg[fYL^.[?phspFt$[>2T6/_7D]Z)8MorV6d0.k1(4LFS`I1(e5XC;'p!;>:MA)+uSFT[SB%qB5]0ZH879f0X&n)5\b7ImVYBJ</ZYDQ]>8);&\qh`6oGW:gJ9#AnM`c#FjmFLR6*K!d*O9mon:W6Z?m=Z;p(O"LpDJBCam0EXQ'GaE7[t-#1piU7bMt:(92_*-\:1:Udf`mCf`p%W0_n*-MDt(LjI]FI'.=).WaHb4sct>MVW608Cr,=;gD,$m5/&'R-/Ba<"J2`o7:H6>XQD)da*RdqHm9Eq"PVkfGk#QCN>J'LD:UFK^n?iUpr99kX0`)6E5deH~>endstream
+endobj
+11 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 1064
+>>
+stream
+Gb"/f9lo#B&;KZOMEN:(ip-E9]d8kQVNYU16;L/_$uoH+L9riqrV9a@(pIKV_rSlmJ69Qm]ooIP'a91Bl9E<fJ?pDH\thS/%%i*.7)8:1/r%&(4h=U-"3NA5@uU1brj.Bhd8_O+B8Th/:uei8k&MH4B;;1\I@Cp"r#K@4VpTn_3eKOH(>6>[L>`LK:L$])po=(cQ0YOi'rm`.iC@@iL[2S2[pW9rRY4e)b*7_r,E6+5&kfVF)S`BufJ@\._](GpehSrg:,.*e_Xg@DMk<Ju4(l`.gi02W>%b+1Q46V/)G(THahHs&GZ*IY[7_s2$"9*DOH)h6(/P@#QqDTpgI2GPon'MlPY[0D&V!Fs8L3=nD_%NU3bE6":oTO<`_1N6/;q,E$F*N(U@-T!Bk-S^3[I/]UmKl4Mg7JnX?sJ)b>cL"]rcB3Uat'(P1?)5kPHdD?[@PSe1(gMn%i!7\+s8$:f".4)VZ.bq(PrA8M*KaWn$dN"B)>=fWN(rXi&eo_RQ4=@;M9=+`YY0G2HE`[an08MjLQR+)Z$q]H,m5?FYCo(o^%6@&/TFNg5-on+!1Ef@fc4D,Zg^k5"'[4<2W;71/kV>O_lGkNUH+4AVSWr0f47Zf9s=1YgkD.f/p.oYIcP527[F#>Xg,>5+5$f#LPT2s$Pn5/pDJH0\!,fc?>ZK-/i=.2Y..EZ\0td>aAgZ#6Ae!VGeK8eJjVPE_MX,c(ukI!8HmQD$mmpr':FRN4r0$Rl6'i]UYYNL"#q84mW.+#KrfaUODrCPPF>;+V=nPY-^'8`H]0VKF:bm#K6)c-8.G19D%bg]Ng.`aQ4t1n@GlA>&_Q#F1I+0[hR&H"\%;<(\2+B@m<O.Pr:X<75YQ,rZ'.mXe&3*[@.O)(ifk&s^m+/n/C+KWcl1`JH5obHd9[ChjhPX)V/qhDuE]G%]pi`F-1bQB[R8/GF[k2XrB6&fMZLWn1Zn8:V0H^s\%!YV[n1jOI[QGTbu5YdCLd$/EP&[EB&ag^6\XSg9e&&hV*encWhM#I/N<SsA_+c7P?MRX0)87JFejAoUZ$jY3A%+*4o[!W~>endstream
+endobj
+12 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 325
+>>
+stream
+GappYh+kjA$qB^_']8";:mu,;PIN+]<sT+s(W]L`"S+@3F;o.ZduMP-Pup5j<Wj<N0k]m(:?(5$5dZUT`4B8B^1&IjT1W?L+1Knld>i"e>`3+2R(/U=%A[2bc)bW;AG$_bm62eY%[#0[Z>mmFHjLB!A'&BF%[I`,,T*.%B'M*r/g]RS!gAQaK(#,gG1'=R:beG*l'uW6^E@I"U9dG%7]-l%isC`d1jT`M;,TpH_CugDPf6L&e#R;:#Q#m<e'kVgjY_*(H&AWGg]&&2FkCc>C6*r/guleGc'7[*K4ZpEH<SOj&AJGh:A$imhtkWLl46dXGX_~>endstream
 endobj
 xref
-0 9
+0 13
 0000000000 65535 f 
-0000000009 00000 n 
-0000000018 00000 n 
-0000000067 00000 n 
-0000000130 00000 n 
-0000000200 00000 n 
-0000000827 00000 n 
-0000000953 00000 n 
-0000002075 00000 n 
+0000000061 00000 n 
+0000000102 00000 n 
+0000000209 00000 n 
+0000000321 00000 n 
+0000000515 00000 n 
+0000000709 00000 n 
+0000000903 00000 n 
+0000000971 00000 n 
+0000001254 00000 n 
+0000001325 00000 n 
+0000002257 00000 n 
+0000003413 00000 n 
 trailer
-<< /Size 9 /Root 1 0 R >>
+<<
+/ID 
+[<bc3e3f411f134c5a1da472e78c01d636><bc3e3f411f134c5a1da472e78c01d636>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 8 0 R
+/Root 7 0 R
+/Size 13
+>>
 startxref
-2201
+3829
 %%EOF
