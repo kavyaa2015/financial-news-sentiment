@@ -105,11 +105,11 @@ def train_model(cell_type: str):
 
     labels, predictions = evaluate_model(model, validation_loader, device)
     metrics = compute_metrics(labels, predictions)
-    return metrics, epochs_run
+    return metrics, epochs_run, best_dev_f1
 
 
 def main() -> None:
-    """Train LSTM, GRU, and RNN, then save the best validation model."""
+    """Train recurrent variants and select the best one by dev macro F1."""
     set_seed()
     ds = load_data()
     train_split, dev_split = make_dev_split(ds["train"])
@@ -125,14 +125,24 @@ def main() -> None:
     train_model.vocabulary = vocabulary
 
     all_metrics = {}
+    all_dev_scores = {}
     summary = []
     for cell_type in ("lstm", "gru", "rnn"):
         set_seed()
-        metrics, epochs_run = train_model(cell_type)
+        metrics, epochs_run, best_dev_f1 = train_model(cell_type)
         all_metrics[cell_type] = metrics
-        summary.append((cell_type, metrics["accuracy"], metrics["macro_f1"], epochs_run))
+        all_dev_scores[cell_type] = best_dev_f1
+        summary.append(
+            (
+                cell_type,
+                metrics["accuracy"],
+                metrics["macro_f1"],
+                best_dev_f1,
+                epochs_run,
+            )
+        )
 
-    best_model_name = max(all_metrics, key=lambda name: all_metrics[name]["macro_f1"])
+    best_model_name = max(all_dev_scores, key=all_dev_scores.get)
     shutil.copyfile(
         MODELS_DIR / f"{best_model_name}_best.pt",
         MODELS_DIR / "best_model.pt",
@@ -149,10 +159,13 @@ def main() -> None:
     with metrics_path.open("w", encoding="utf-8") as file:
         json.dump(existing, file, indent=2)
 
-    print("model | accuracy | macro F1 | epochs run")
-    print("------+----------+----------+-----------")
-    for model_name, accuracy, macro_f1, epochs_run in summary:
-        print(f"{model_name} | {accuracy:.4f} | {macro_f1:.4f} | {epochs_run}")
+    print("model | accuracy | validation F1 | dev F1 | epochs run")
+    print("------+----------+---------------+--------+-----------")
+    for model_name, accuracy, macro_f1, dev_f1, epochs_run in summary:
+        print(
+            f"{model_name} | {accuracy:.4f} | {macro_f1:.4f} "
+            f"| {dev_f1:.4f} | {epochs_run}"
+        )
 
 
 if __name__ == "__main__":

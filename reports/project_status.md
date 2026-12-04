@@ -1,6 +1,6 @@
 # Financial Tweet Sentiment Project — Status Report
 
-**Report date:** 2026-11-21
+**Report date:** 2026-12-04
 
 ## 1. Project objective
 
@@ -19,9 +19,17 @@ The main evaluation target is macro F1 because the dataset is imbalanced.
 Dataset used:
 
 - Hugging Face dataset: `zeroshot/twitter-financial-news-sentiment`
-- Official real split sizes:
+- Current Hugging Face dataset-server split sizes:
   - Train: 9,543 tweets
   - Validation: 2,388 tweets
+- The dataset card README currently lists 9,938 train and 2,486 validation
+  rows, while its prose says 11,932 total. Those card values are stale and
+  internally inconsistent (the split values sum to 12,424). The current
+  dataset-server metadata reports 9,543 + 2,388 = 11,931 rows; these are the
+  split lengths returned by the existing `load_dataset(...)` notebook run.
+  The pipeline uses the returned splits and does not hardcode or resize them.
+- Dataset label mapping from the dataset card and `src/config.py`:
+  label 0 = Bearish, 1 = Bullish, 2 = Neutral.
 
 Class distribution:
 
@@ -43,8 +51,13 @@ EDA findings:
 The project separates data responsibilities to prevent leakage:
 
 - The official train split is split into a stratified 90% training portion and 10% development portion using `SEED=42`.
+- With the current train split, scikit-learn's 10% test-size rounding yields
+  8,588 training rows and 955 development rows.
 - The development split is used only for early stopping and dev macro-F1 monitoring.
-- The official validation split is never used during training or early stopping.
+- The official validation split is not used for gradient updates, early
+  stopping, or model selection. Each trained architecture is evaluated on it
+  once for final metrics. `best_model.pt` is selected exclusively by
+  development macro F1.
 - The vocabulary is built only from the 90% training portion with `min_freq=2`.
 - Class weights are calculated only from labels in the 90% training portion.
 - EDA statistics are calculated from the observed data splits and are not hardcoded into the data-loading code.
@@ -125,38 +138,26 @@ The recurrent architecture is bidirectional and single-layer for all three varia
 
 The weighted class-loss values are calculated from the 90% training portion only.
 
-## 7. Final validation metrics
+## 7. Regenerated RNN validation metrics
 
-All metrics below come from the official validation split only.
+The three models were retrained with the corrected development-only selection
+logic. The official validation split was used for final per-architecture
+evaluation, not to choose the selected checkpoint.
 
 ### Summary
 
-| Model | Accuracy | Macro F1 | Epochs run |
-|---|---:|---:|---:|
-| LSTM | 0.7780569514 | 0.6985094647 | 14 |
-| GRU | 0.7881072027 | 0.7067484428 | 13 |
-| Simple RNN | 0.7240368509 | 0.6227629955 | 12 |
+| Model | Accuracy | Validation macro F1 | Dev macro F1 (selection) | Epochs run |
+|---|---:|---:|---:|---:|
+| LSTM | 0.7780569514 | 0.6985094647 | 0.7255 | 14 |
+| GRU | 0.7881072027 | 0.7067484428 | 0.7240 | 13 |
+| Simple RNN | 0.7240368509 | 0.6227629955 | 0.6555 | 12 |
 
-### GRU — selected best model
+Dev scores in the table are rounded to four decimals as printed by the training
+run. The LSTM was selected because it had the highest dev macro F1; its
+official-validation macro F1 is lower than the GRU's, as expected when the
+validation set is not used for selection.
 
-The GRU achieved the highest official-validation macro F1 (`0.7067484428`) and its weights were copied to `models/rnn/best_model.pt`.
-
-| Class | Precision | Recall | F1 |
-|---|---:|---:|---:|
-| Bearish | 0.5838323353 | 0.5619596542 | 0.5726872247 |
-| Bullish | 0.6455938697 | 0.7094736842 | 0.6760280843 |
-| Neutral | 0.8812010444 | 0.8620689655 | 0.8715300194 |
-
-GRU confusion matrix, rows are true labels and columns are predicted labels:
-
-```text
-          Bearish  Bullish  Neutral
-Bearish       195       70       82
-Bullish        38      337      100
-Neutral       101      115     1350
-```
-
-### LSTM
+### Selected LSTM
 
 | Class | Precision | Recall | F1 |
 |---|---:|---:|---:|
@@ -164,13 +165,30 @@ Neutral       101      115     1350
 | Bullish | 0.6702355460 | 0.6589473684 | 0.6645435244 |
 | Neutral | 0.8802910053 | 0.8499361430 | 0.8648473034 |
 
-LSTM confusion matrix:
+LSTM confusion matrix, rows are true labels and columns are predicted labels:
 
 ```text
           Bearish  Bullish  Neutral
 Bearish       214       51       82
 Bullish        63      313       99
 Neutral       132      103     1331
+```
+
+### GRU
+
+| Class | Precision | Recall | F1 |
+|---|---:|---:|---:|
+| Bearish | 0.5838323353 | 0.5619596542 | 0.5726872247 |
+| Bullish | 0.6455938697 | 0.7094736842 | 0.6760280843 |
+| Neutral | 0.8812010444 | 0.8620689655 | 0.8715300194 |
+
+GRU confusion matrix:
+
+```text
+          Bearish  Bullish  Neutral
+Bearish       195       70       82
+Bullish        38      337      100
+Neutral       101      115     1350
 ```
 
 ### Simple RNN
@@ -210,62 +228,59 @@ Created model and report artifacts:
 - `models/rnn/lstm_best.pt` — LSTM checkpoint
 - `models/rnn/gru_best.pt` — GRU checkpoint
 - `models/rnn/rnn_best.pt` — Simple RNN checkpoint
-- `models/rnn/best_model.pt` — copy of the highest-macro-F1 checkpoint (GRU)
+- `models/rnn/best_model.pt` — LSTM checkpoint selected by development macro F1
 - `models/rnn/vocab.json` — fitted 90%-train-only vocabulary
-- `reports/metrics.json` — all validation metrics
+- `reports/metrics.json` — regenerated official-validation metrics
 - `reports/figures/class_distribution.png` — train versus validation class chart
 - `notebooks/01_eda_rnn.ipynb` — executed EDA notebook
 
-## 10. Source and project files
+## 10. Current project structure
 
-- `README.md`
-- `.gitignore`
-- `src/__init__.py`
-- `src/config.py`
-- `src/data.py`
-- `src/preprocess.py`
-- `src/models.py`
-- `src/evaluate.py`
-- `src/train_rnn.py`
-- `notebooks/01_eda_rnn.ipynb`
-- `app/` — intentionally empty
+- `src/` — local data, preprocessing, model, training, and evaluation modules
+- `notebooks/01_eda_rnn.ipynb` — existing EDA notebook
+- `models/rnn/` — three variant checkpoints, selected checkpoint, vocabulary
+- `reports/metrics.json` — validation metrics
+- `reports/figures/class_distribution.png` — class distribution chart
+- `reports/project_status.md` — this report
+- `requirements.txt` — local RNN/EDA direct dependencies
+- `README.md` and `.gitignore`
 
-No BERT files, prediction API, Streamlit application, tests, hyperparameter sweeps, GloVe, requirements file, or extra services were created.
+`models/bert/` is ignored for future downloaded BERT artifacts. There is not
+yet a BERT notebook/model, model-comparison report, or `app/` implementation.
+No empty or dummy model artifacts were added.
 
-## 11. Environment and verification
+## 11. Verification
 
-Verified compatible package versions:
+- Training and validation completed under Python 3.11.9, PyTorch 2.2.2+cpu,
+  NumPy 1.26.4, PyArrow 16.1.0, Datasets 2.21.0, scikit-learn 1.5.2, and
+  Matplotlib 3.8.4. `pip check` reported no broken requirements.
+- The complete pipeline was run in a staging directory. Existing checkpoints
+  and metrics were preserved until the new artifacts passed validation, then
+  the regenerated files were copied into the project.
+- Every checkpoint loads strictly into its matching architecture, and all four
+  checkpoints (`rnn_best.pt`, `lstm_best.pt`, `gru_best.pt`, and
+  `best_model.pt`) produced finite three-class logits in an inference smoke
+  test.
+- `best_model.pt` is byte-identical to `lstm_best.pt`, matching the highest
+  development macro F1 from the run.
+- Accuracy, macro F1, per-class precision/recall/F1, and confusion matrices in
+  `reports/metrics.json` were recomputed from each matrix and matched. All
+  three matrices total 2,388 rows with validation class supports 347/475/1,566.
+- Seeds are reset for Python, NumPy, and PyTorch before each model run. CUDA
+  deterministic-kernel settings are not enabled, so bitwise reproducibility
+  across devices/versions is not guaranteed.
 
-- NumPy `1.26.4`
-- PyTorch `2.2.2`
-- Pandas `2.2.3`
-- SciPy `1.12.0`
-- PyArrow `16.1.0`
-- Datasets `2.21.0`
-- scikit-learn `1.5.2`
-- Matplotlib `3.8.4`
+## 12. Remaining work
 
-`venv/bin/python -m pip check` reports no broken requirements.
+- Create the future `04_bert_finetuning_colab.ipynb` for Colab GPU fine-tuning,
+  with model, tokenizer, and validation-metric export to Google Drive and a
+  documented download path under `models/bert/`.
+- Add BERT comparison and local inference only after that model is trained and
+  available. Streamlit development remains out of scope.
 
-The EDA notebook has been executed successfully. All source modules compile successfully. The five required cleaning examples produce the expected URL, mention, hashtag, ticker, and stopword behavior. The complete training script has been run successfully as `python -m src.train_rnn`.
+Current selected recurrent model:
 
-## 12. Handoff summary
-
-Completed so far:
-
-- Dataset loading and real-split reporting
-- Stratified 90/10 train/development split
-- Train-only vocabulary construction
-- Complete text preprocessing
-- Reusable bidirectional LSTM, GRU, and Simple RNN models
-- Weighted, reproducible training with dev macro-F1 early stopping
-- Official-validation-only final reporting
-- Saved checkpoints for all variants and the best overall checkpoint
-- Saved metrics and EDA chart
-
-Current best result:
-
-- **GRU**
-- **Accuracy:** 0.7881
-- **Macro F1:** 0.7067
-- **Best model path:** `models/rnn/best_model.pt`
+- **Model:** LSTM, selected using development macro F1 (`0.7255`)
+- **Official-validation accuracy:** 0.7781
+- **Official-validation macro F1:** 0.6985
+- **Checkpoint:** `models/rnn/best_model.pt`
