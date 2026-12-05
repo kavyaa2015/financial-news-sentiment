@@ -1,38 +1,77 @@
 # Financial News Sentiment Analysis
 
 Classify financial news, headlines, and tweets as **Bearish**, **Bullish**, or
-**Neutral**. This repository preserves the existing PyTorch recurrent baselines
-and adds local inference, a Colab FinBERT fine-tuning workflow, evaluation,
-comparison reports, and a Streamlit interface. The model is an analysis aid,
-not investment advice.
+**Neutral** with trained Simple RNN, LSTM, GRU, and FinBERT models. The project
+includes training code for the recurrent baselines, saved model artifacts,
+Colab fine-tuning workflow, local inference and evaluation, a Streamlit app,
+and generated comparison reports. Predictions are an analysis aid, not
+investment advice.
+
+## Current results
+
+All four models have been evaluated on the official Hugging Face validation
+split. FinBERT is the strongest model by macro F1, improving by **14.39
+percentage points** over the strongest recurrent baseline (GRU).
+
+| Model | Accuracy | Macro F1 |
+|---|---:|---:|
+| Simple RNN | 0.7240 | 0.6228 |
+| LSTM | 0.7781 | 0.6985 |
+| GRU | 0.7881 | 0.7067 |
+| FinBERT | **0.8853** | **0.8507** |
+
+FinBERT per-class validation results:
+
+| Class | Precision | Recall | F1 |
+|---|---:|---:|---:|
+| Bearish | 0.7877 | 0.8127 | 0.8000 |
+| Bullish | 0.8423 | 0.8211 | 0.8316 |
+| Neutral | 0.9202 | 0.9208 | 0.9205 |
+
+The saved FinBERT validation run reports 374.30 seconds of training time and
+0.222 seconds mean inference time per validation example in the local
+evaluation run. Baseline training timings were not recorded. The RNN
+`best_model.pt` remains the LSTM chosen by development macro F1 (0.7255); it is
+not selected by comparing official validation scores.
+
+Detailed metrics, per-model confusion matrices, representative BERT errors,
+and timings are in `reports/model_comparison.json`,
+`reports/bert_predictions.jsonl`, and `reports/bert_metrics.json`. The two-page
+PDF is `reports/model_comparison.pdf`; figures are under `reports/figures/`.
 
 ## Dataset and labels
 
 The project uses Hugging Face's `zeroshot/twitter-financial-news-sentiment`
 dataset and its official train/validation splits. Label IDs are `0 = Bearish`,
 `1 = Bullish`, and `2 = Neutral`. The RNN baseline makes a stratified 90/10
-train/development split inside official training. It fits vocabulary, class
-weights, early stopping, and model selection from train/development only; the
-official validation split is reserved for final reporting.
+train/development split inside the official training set. Vocabulary and class
+weights are fitted from the training portion; early stopping and checkpoint
+selection use development data. The official validation split is reserved for
+final evaluation.
 
-## Architecture
+## Project structure
 
-- `src/preprocess.py`, `src/data.py`: text cleaning, train-fitted vocabulary,
-  dataset and loaders.
-- `src/models.py`, `src/train_rnn.py`: bidirectional Simple RNN, LSTM and GRU.
-- `src/inference.py`, `src/predict.py`: local model loading and prediction.
-- `src/evaluate_bert.py`, `src/compare_models.py`: BERT validation and model
-  comparison/report generation.
-- `app/app.py`: Streamlit prediction interface.
-- `notebooks/04_bert_finetuning_colab.ipynb`: Colab GPU fine-tuning workflow.
-- `reports/requirement_gap_analysis.md`, `docs/architecture.md`: audit and
-  workflow notes.
+- `src/preprocess.py`, `src/data.py`: shared baseline preprocessing, vocabulary,
+  dataset loading, and loaders.
+- `src/models.py`, `src/train_rnn.py`: bidirectional Simple RNN, LSTM, and GRU.
+- `src/inference.py`, `src/predict.py`: reusable prediction API and CLI for all
+  saved models.
+- `src/evaluate_bert.py`: evaluates local BERT artifacts on official
+  validation and saves metrics and per-example predictions.
+- `src/compare_models.py`, `src/generate_pdf_report.py`: comparison JSON,
+  charts, and two-page PDF generation.
+- `app/app.py`: Streamlit inference app; it does not train models on startup.
+- `notebooks/04_bert_finetuning_colab.ipynb`: reproducible Colab GPU training
+  and artifact export workflow.
+- `reports/`: saved validation results, predictions, comparison outputs, and
+  project status.
 
-See [architecture documentation](docs/architecture.md) for the data flow.
+The source modules above follow the training, evaluation, and inference flow
+directly; generated outputs and their metrics are documented in `reports/`.
 
 ## Setup
 
-Use Python 3.10–3.12. From the project root:
+Use Python 3.10–3.12. From the repository root:
 
 ```powershell
 python -m venv .venv
@@ -41,69 +80,71 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-PyTorch installation can vary by CUDA version. If the pinned baseline runtime
-is needed, install PyTorch 2.2.2 and NumPy 1.26.4 as specified in
-`requirements.txt` before running the remaining install.
+The recurrent checkpoints and FinBERT artifacts are already included in this
+working copy. PyTorch installation can vary by CUDA version; the project
+requirements specify the tested baseline version. CPU inference is supported.
 
-## Train the existing baseline models
+## Use a trained model
 
-```powershell
-python -m src.train_rnn
-```
-
-This downloads the official dataset if needed, trains the three recurrent
-variants, selects `best_model.pt` by development macro F1, and updates
-`reports/metrics.json`. Training can use CUDA when available. Existing saved
-checkpoints are included under `models/rnn/`.
-
-## Fine-tune BERT in Google Colab
-
-1. Open `notebooks/04_bert_finetuning_colab.ipynb` in Colab, select a GPU
-   runtime, and run the cells in order.
-2. Mount Drive when prompted. The notebook writes recovery checkpoints and a
-   final model copy to `MyDrive/financial-sentiment-bert/`.
-3. At the end, download `bert_artifacts.zip`. The ZIP contains model weights
-   and configuration, tokenizer files, `label_mapping.json`, validation
-   `metrics.json`, and plots.
-4. Create `models/bert/` in the repository and extract the ZIP directly there.
-   Confirm `models/bert/config.json` exists. This folder is git-ignored because
-   model weights are large.
-
-Colab training and BERT results are **pending execution**; no BERT metrics are
-claimed in this repository.
-
-## Inference
-
-Baseline prediction:
+Predict with the selected baseline checkpoint:
 
 ```powershell
 python -m src.predict "Company raises full-year revenue guidance after strong results" --model best
 ```
 
-Choose `rnn`, `lstm`, or `gru` instead of `best`. After downloading BERT:
+Select a specific model with `rnn`, `lstm`, `gru`, or `bert`:
 
 ```powershell
 python -m src.predict "Shares fall after the company cuts its outlook" --model bert
 ```
 
-Python usage:
+The Python API returns the predicted label, probabilities for all available
+classes, and inference latency:
 
 ```python
 from src.predict import predict
-result = predict("Revenue beats expectations and shares rise", model="gru")
-print(result["label"], result["probabilities"])
+
+result = predict("Revenue beats expectations and shares rise", model="bert")
+print(result["label"])
+print(result["probabilities"])
 ```
 
-Empty input is rejected, recurrent inputs are truncated to the configured
-length, and BERT uses tokenizer truncation. Missing BERT artifacts produce a
-clear setup error. Local inference does not train models.
+Empty input is rejected. Baseline text is cleaned and truncated to the
+configured sequence length; BERT tokenization truncates long text. Missing
+model files produce a clear error.
 
-## Evaluation and comparison
+## Streamlit application
 
-The saved `reports/metrics.json` contains the existing official validation
-results for each baseline: accuracy, macro F1, class-wise precision/recall/F1,
-and confusion matrix. To evaluate downloaded BERT on that same split and build
-reports:
+Launch the app from the repository root:
+
+```powershell
+streamlit run app/app.py
+```
+
+Choose among installed models, enter financial text, and view the predicted
+class, confidence, class probabilities, probability chart, and validation
+class distribution.
+
+## Reproduce or refresh model training
+
+The saved model artifacts are ready for inference; local startup does not
+retrain them. To retrain the recurrent models and refresh their metrics:
+
+```powershell
+python -m src.train_rnn
+```
+
+To reproduce or fine-tune FinBERT, open
+`notebooks/04_bert_finetuning_colab.ipynb` in Google Colab, choose a GPU
+runtime, and run its cells. The notebook mounts Drive, stores recovery
+checkpoints under `MyDrive/financial-sentiment-bert/`, evaluates the official
+validation split, and downloads `bert_artifacts.zip` containing model,
+tokenizer, label mapping, metrics, and plots. Extract the ZIP into
+`models/bert/` (the expected config is `models/bert/config.json`). This working
+copy already has those exported artifacts; downloading them again is only
+needed when setting up another clone or replacing the model.
+
+After replacing or retraining BERT, run:
 
 ```powershell
 python -m src.evaluate_bert
@@ -111,52 +152,33 @@ python -m src.compare_models
 python -m src.generate_pdf_report
 ```
 
-To refresh the baseline comparison before BERT has been run, use the latter
-two commands. The comparison marks BERT as pending rather than fabricating
-scores. Reports and charts are saved under `reports/`. Inference latency is
-returned by the prediction API; training time is included in BERT metrics.
-Error-level predictions from BERT are stored in `reports/bert_predictions.jsonl`
-after evaluation; there are no fabricated representative examples.
-
-## Streamlit application
-
-```powershell
-streamlit run app/app.py
-```
-
-The app lists installed model artifacts, predicts a selected model, shows
-confidence and three class probabilities, and displays validation class
-distribution. It never trains on startup.
+These commands refresh official-validation BERT metrics and predictions,
+comparison JSON and charts, and the PDF report. They do not train BERT locally.
 
 ## Tests
+
+Run the unit and artifact integration tests with:
 
 ```powershell
 python -m unittest discover -s tests -v
 ```
 
-Tests cover preprocessing, label mapping, empty input and integration loading
-of the included baseline checkpoints. BERT loading tests require downloaded
-artifacts and are therefore performed after Colab.
+The tests cover preprocessing, label mapping, empty and long inputs, missing
+BERT artifacts, and loading/predicting with all included baseline checkpoints.
 
-## Actual baseline results
+## Validation confusion matrices
 
-These are stored official-validation results, not newly generated by the
-documentation workflow. GRU has the strongest validation macro F1 (0.7067),
-while the LSTM remains the development-selected `best_model.pt` (dev macro F1
-0.7255). This distinction preserves the original validation holdout.
+Rows are true classes and columns are predicted classes, ordered Bearish,
+Bullish, Neutral.
 
-| Model | Accuracy | Macro F1 |
-|---|---:|---:|
-| Simple RNN | 0.7240 | 0.6228 |
-| LSTM | 0.7781 | 0.6985 |
-| GRU | 0.7881 | 0.7067 |
-| FinBERT | Pending Colab execution | Pending Colab execution |
+**FinBERT**
 
-See `reports/project_status.md` and `reports/metrics.json` for class-level
-baseline results. BERT comparison and its percentage-point improvement over
-the strongest baseline will become available after artifact transfer and
-evaluation.
+```text
+[[282, 11, 54],
+ [ 14,390, 71],
+ [ 62, 62,1442]]
+```
 
-The latest implementation and verification state is summarized in
-[`reports/current_status.md`](reports/current_status.md); the earlier detailed
-baseline report is historical.
+Baseline matrices and all unrounded metrics are in `reports/metrics.json`;
+FinBERT metrics are in `reports/bert_metrics.json` and the unified comparison
+is in `reports/model_comparison.json`.
